@@ -43,6 +43,7 @@ h2{font-size:22px;margin-bottom:14px}h3{font-size:17px;margin-bottom:10px}
 .thumbs button{position:absolute;top:2px;right:2px;min-height:28px;width:28px;padding:0;border-radius:50%;font-size:14px}
 #gate{max-width:420px;margin:12vh auto;text-align:center}
 #gate img{width:120px;border-radius:50%}
+.login{display:flex;gap:8px;flex-direction:column;margin-top:12px;text-align:start}.login[hidden]{display:none}
 .banner{background:#fff3c4;padding:10px 14px;border-radius:10px;margin:14px 0;font-size:14px;display:none}
 </style>
 </head>
@@ -53,7 +54,10 @@ h2{font-size:22px;margin-bottom:14px}h3{font-size:17px;margin-bottom:10px}
  <img src="logo.jpg" alt="">
  <h2 style="margin:16px 0 8px">หลังร้าน Bababoong</h2>
  <p class="mute" id="gateMsg">กำลังตรวจสอบ…</p>
- <button class="pri" id="in" hidden>เข้าสู่ระบบด้วย Google</button>
+ <form id="login" class="login" hidden>
+  <label>รหัสผ่านหลังร้าน<input type="password" id="pw" autocomplete="current-password" required></label>
+  <button class="pri" id="in" type="submit">เข้าหลังร้าน</button>
+ </form>
 </div>
 
 <main class="wrap" id="app" hidden>
@@ -405,14 +409,21 @@ addEventListener('hashchange', route); route();
 // ---------- ล็อกอิน + เชื่อมข้อมูล ----------
 store = await openStore();
 let subs = [];
-$('in').onclick = () => store.signIn().catch(e => { $('gateMsg').textContent = 'เข้าสู่ระบบไม่สำเร็จ: ' + (e.code || e.message); });
+$('login').onsubmit = e => {
+  e.preventDefault(); $('gateMsg').textContent = 'กำลังเข้าสู่ระบบ…';
+  store.signIn($('pw').value).then(() => { $('pw').value = ''; }).catch(err => {
+    const c = err.code || '';
+    $('gateMsg').textContent = /wrong-password|invalid-credential|invalid-login/.test(c) ? 'รหัสผ่านไม่ถูกต้อง' : /too-many-requests/.test(c) ? 'ลองผิดหลายครั้งเกินไป รอสักครู่แล้วลองใหม่' : /user-not-found/.test(c) ? 'ยังไม่ได้สร้างบัญชีแอดมินใน Firebase' : 'เข้าสู่ระบบไม่สำเร็จ: ' + (c || err.message);
+  });
+};
 $('out').onclick = () => store.signOut();
 store.onUser(u => {
   subs.forEach(f => f()); subs = [];
   const ok = store.isAdmin(u);
-  $('app').hidden = !ok; $('gate').hidden = ok; $('out').hidden = !u; $('who').textContent = u ? (u.email || '') : '';
-  $('in').hidden = !!u && ok;
-  $('gateMsg').textContent = !u ? (store.demo ? 'โหมดทดลอง: กดเข้าสู่ระบบได้เลย ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น' : 'สำหรับแอดมินเท่านั้น') : ok ? '' : 'บัญชี ' + u.email + ' ไม่มีสิทธิ์เข้าหลังร้าน';
+  $('app').hidden = !ok; $('gate').hidden = ok; $('out').hidden = !u; $('who').textContent = '';
+  $('login').hidden = !!u && ok;
+  $('gateMsg').textContent = !u ? (store.demo ? 'โหมดทดลอง: ใส่รหัสอะไรก็ได้ ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น' : 'สำหรับแอดมินเท่านั้น') : ok ? '' : 'บัญชีนี้ไม่มีสิทธิ์เข้าหลังร้าน';
+  if (!u) setTimeout(() => $('pw').focus());
   if (!ok) return;
   if (store.demo) { const b = $('banner'); b.style.display = 'block'; b.textContent = 'โหมดทดลอง: ยังไม่ได้เชื่อม Firebase ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น'; }
   const err = e => showErr(e);

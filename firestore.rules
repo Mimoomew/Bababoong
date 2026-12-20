@@ -1,11 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // ใส่อีเมล Gmail ของแอดมิน (ตรงกับ js/config.js)
+    // บัญชีแอดมิน (ตรงกับ adminEmail ใน js/config.js)
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email in ['YOUR-EMAIL@gmail.com'];
+        && request.auth.token.email == 'bababoong-admin@example.com';
     }
     // ลูกค้าอ่านได้: สต๊อกหน้าร้าน รูปปลา ข้อความหน้าร้าน
     match /shop/{id}   { allow read: if true; allow write: if isAdmin(); }

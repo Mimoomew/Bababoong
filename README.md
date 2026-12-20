@@ -9,11 +9,15 @@
 
 1. เข้า https://console.firebase.google.com แล้วกด **Create a project** ตั้งชื่อ เช่น `bababoong` (ปิด Google Analytics ได้)
 2. ไปที่เมนู **Build → Firestore Database** กด **Create database** เลือก location `asia-southeast1 (Singapore)` แล้วเลือก **production mode**
-3. ไปที่ **Build → Authentication** กด **Get started** แล้วเปิด provider **Google**
-4. ที่ Authentication → **Settings → Authorized domains** กด Add domain ใส่ `mimoomew.github.io`
+3. ไปที่ **Build → Authentication** กด **Get started** แล้วเปิด provider **Email/Password** (เปิดแค่ตัวบน ไม่ต้องเปิด Email link)
+4. ที่ Authentication → แท็บ **Users** กด **Add user**
+   - Email: `bababoong-admin@example.com` (อีเมลนี้ไม่ต้องมีอยู่จริง ใช้เป็นชื่อบัญชีเฉยๆ)
+   - Password: ตั้ง **รหัสผ่านหลังร้าน** ที่ต้องการ อย่างน้อย 6 ตัวอักษร
 5. กดรูปเฟือง ⚙ → **Project settings** → เลื่อนลงไปที่ **Your apps** กดไอคอน `</>` (Web) ตั้งชื่อแอปแล้วกด Register จะได้ค่า `firebaseConfig` มา
-6. ส่งค่า `firebaseConfig` กับ Gmail ที่จะใช้เป็นแอดมินให้ Claude (ค่านี้ไม่ใช่รหัสลับ วางในเว็บได้) หรือแก้เองใน `js/config.js`
-7. Firestore → **Rules**: คัดลอกเนื้อหาไฟล์ `firestore.rules` ไปวาง เปลี่ยน `YOUR-EMAIL@gmail.com` เป็น Gmail แอดมิน แล้วกด **Publish**
+6. ส่งค่า `firebaseConfig` ให้ Claude (ค่านี้ไม่ใช่รหัสลับ วางในเว็บได้) หรือแก้เองใน `js/config.js` **ห้ามส่งรหัสผ่านหลังร้านให้ใคร**
+7. Firestore → **Rules**: คัดลอกเนื้อหาไฟล์ `firestore.rules` ไปวางแทนของเดิม แล้วกด **Publish**
+
+เปลี่ยนรหัสผ่านภายหลังได้ที่ Authentication → Users → กดจุดสามจุดท้ายแถว → **Reset password** หรือลบผู้ใช้แล้ว Add user ใหม่ด้วยอีเมลเดิม
 
 ## เปิดเว็บด้วย GitHub Pages
 

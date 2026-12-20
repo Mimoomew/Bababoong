@@ -1,5 +1,5 @@
 // ชั้นข้อมูล: ใช้ Firebase Firestore ถ้าตั้งค่าแล้ว ไม่งั้นใช้โหมดทดลองในเบราว์เซอร์
-import { firebaseConfig, adminEmails } from './config.js';
+import { firebaseConfig, adminEmail } from './config.js';
 
 const V = '10.12.2';
 export const demo = !firebaseConfig.apiKey || new URLSearchParams(location.search).has('demo');
@@ -24,9 +24,9 @@ async function firebaseStore() {
     set: (col, id, data) => fs.setDoc(fs.doc(db, col, id), data),
     remove: (col, id) => fs.deleteDoc(fs.doc(db, col, id)),
     onUser: cb => au.onAuthStateChanged(auth, cb),
-    signIn: () => au.signInWithPopup(auth, new au.GoogleAuthProvider()),
+    signIn: password => au.signInWithEmailAndPassword(auth, adminEmail, password),
     signOut: () => au.signOut(auth),
-    isAdmin: u => !!u && adminEmails.map(e => e.toLowerCase()).includes((u.email || '').toLowerCase())
+    isAdmin: u => !!u && (u.email || '').toLowerCase() === adminEmail.toLowerCase()
   };
 }
 
@@ -48,7 +48,7 @@ function demoStore() {
     set: async (col, id, v) => { (data[col] ||= {})[id] = structuredClone(v); save(); },
     remove: async (col, id) => { if (data[col]) delete data[col][id]; save(); },
     onUser: cb => { userSubs.add(cb); setTimeout(() => cb(user)); },
-    signIn: async () => { user = { email: 'demo@example.com', displayName: 'แอดมิน (ทดลอง)' }; userSubs.forEach(f => f(user)); },
+    signIn: async password => { if (!password) throw { code: 'กรุณาใส่รหัสผ่าน' }; user = { email: 'demo' }; userSubs.forEach(f => f(user)); },
     signOut: async () => { user = null; userSubs.forEach(f => f(user)); },
     isAdmin: u => !!u
   };
