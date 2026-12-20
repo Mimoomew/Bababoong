@@ -68,3 +68,16 @@ export const age = b => {
   if (days < 60) return Math.floor(days / 7) + ' สัปดาห์';
   const m = Math.floor(days / 30.4); return m < 24 ? m + ' เดือน' : (m / 12).toFixed(1) + ' ปี';
 };
+
+// แปลงลิงก์วิดีโอ YouTube / TikTok เป็นลิงก์ฝัง (embed) ลิงก์อื่นจะเป็นปุ่มเปิดดู
+export const videoEmbed = url => {
+  let u; try { u = new URL(url); } catch { return null; }
+  if (u.protocol !== 'https:') return null;
+  const h = u.hostname.replace(/^(www\.|m\.)/, '');
+  let m;
+  if (h === 'youtu.be') m = u.pathname.slice(1);
+  else if (h === 'youtube.com') m = u.searchParams.get('v') || (u.pathname.match(/^\/(shorts|embed|live)\/([\w-]+)/) || [])[2];
+  if (m && /^[\w-]{6,20}$/.test(m)) return { kind: 'youtube', src: 'https://www.youtube-nocookie.com/embed/' + m, url };
+  if (h === 'tiktok.com' && (m = (u.pathname.match(/\/video\/(\d+)/) || [])[1])) return { kind: 'tiktok', src: 'https://www.tiktok.com/embed/v2/' + m, url };
+  return { kind: 'link', url };
+};

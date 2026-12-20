@@ -95,6 +95,8 @@ h2{font-size:22px;margin-bottom:14px}h3{font-size:17px;margin-bottom:10px}
   <label class="chk"><input type="checkbox" id="s_show" checked> แสดงบนหน้าร้าน</label>
   <label>รูปปลา (ไม่เกิน 4 รูป)<input type="file" id="s_photo" accept="image/*" multiple></label>
   <div class="thumbs" id="sThumbs"></div>
+  <label style="margin-top:10px">ลิงก์วิดีโอ (YouTube หรือ TikTok บรรทัดละ 1 ลิงก์ ไม่เกิน 3)<textarea id="s_videos" style="min-height:64px" placeholder="https://youtube.com/shorts/…&#10;https://www.tiktok.com/@bababoong/video/…"></textarea></label>
+  <p class="mute" id="vMsg" style="margin:4px 0 0"></p>
   <div class="row" style="margin-top:14px"><button class="pri" type="submit">บันทึก</button><button type="button" id="sCancel">ยกเลิก</button><button type="button" class="del" id="sDel" hidden>ลบล็อตนี้</button></div>
  </form>
  <div class="row" style="margin-bottom:10px"><input id="sSearch" placeholder="ค้นหาสายพันธุ์ สี ตู้" style="flex:1 1 220px"><label class="chk"><input type="checkbox" id="sHide"> ซ่อนล็อตที่หมดแล้ว</label></div>
@@ -185,7 +187,7 @@ h2{font-size:22px;margin-bottom:14px}h3{font-size:17px;margin-bottom:10px}
 <datalist id="chList"><option>Facebook</option><option>LINE</option><option>TikTok</option><option>Instagram</option><option>หน้าร้าน</option></datalist>
 
 <script type="module">
-import { openStore, esc, num, baht, pad, today, parseD, age } from './js/store.js';
+import { openStore, esc, num, baht, pad, today, parseD, age, videoEmbed } from './js/store.js';
 const $ = i => document.getElementById(i);
 const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const monthLabel = k => { const [y, m] = k.split('-').map(Number); return MONTHS[m - 1] + ' ' + String(y + 543).slice(2); };
@@ -226,7 +228,7 @@ const orderCalc = o => {
 };
 
 // ---------- ซิงก์หน้าร้าน (ข้อมูลที่ลูกค้าเห็นเท่านั้น) ----------
-const publicLot = id => { const l = S.stock[id]; return { species: l.species, color: l.color, code: l.code || '', birth: l.birth || '', price: num(l.price), note: l.note || '', show: l.show !== false, avail: Math.max(0, avail(id)) }; };
+const publicLot = id => { const l = S.stock[id]; return { species: l.species, color: l.color, code: l.code || '', birth: l.birth || '', price: num(l.price), note: l.note || '', videos: l.videos || [], show: l.show !== false, avail: Math.max(0, avail(id)) }; };
 const syncLots = async ids => { for (const id of new Set(ids)) { if (S.stock[id]) await put('shop', id, publicLot(id)); else await del('shop', id); } };
 
 // ---------- แสดงผล ----------
@@ -285,7 +287,7 @@ const SF = ['species', 'color', 'code', 'birth', 'source', 'qty', 'dead', 'price
 const drawThumbs = () => { $('sThumbs').innerHTML = S.draftPhotos.map((u, i) => `<div><img src="${u}" alt=""><button type="button" data-rmp="${i}" aria-label="ลบรูป">×</button></div>`).join(''); };
 function openStock(id) {
   const l = id ? S.stock[id] : { source: 'เพาะเอง', dead: 0, birth: today() };
-  $('s_id').value = id || ''; SF.forEach(k => $('s_' + k).value = l[k] ?? ''); $('s_show').checked = l.show !== false;
+  $('s_id').value = id || ''; SF.forEach(k => $('s_' + k).value = l[k] ?? ''); $('s_show').checked = l.show !== false; $('s_videos').value = (l.videos || []).join('\n'); $('vMsg').textContent = '';
   S.draftPhotos = [...(id && S.photos[id]?.list || [])]; drawThumbs(); $('s_photo').value = '';
   $('sTitle').textContent = id ? 'แก้ไขล็อตปลา' : 'เพิ่มล็อตปลา'; $('sDel').hidden = !id;
   $('sForm').classList.add('on'); $('sForm').scrollIntoView({ block: 'start' }); $('s_species').focus();
@@ -299,7 +301,10 @@ $('sForm').onsubmit = async e => {
   e.preventDefault();
   const id = $('s_id').value || ('lot' + Date.now().toString(36));
   const d = {}; SF.forEach(k => d[k] = $('s_' + k).value.trim()); ['qty', 'dead', 'price'].forEach(k => d[k] = num(d[k]));
-  d.show = $('s_show').checked; d.updated = Date.now();
+  const vids = $('s_videos').value.split(/\s+/).map(v => v.trim()).filter(Boolean);
+  const badV = vids.filter(v => !videoEmbed(v));
+  if (badV.length || vids.length > 3) { $('vMsg').textContent = vids.length > 3 ? 'ใส่วิดีโอได้ไม่เกิน 3 ลิงก์' : 'ลิงก์ต้องขึ้นต้นด้วย https://'; $('vMsg').className = 'warn'; return; }
+  d.videos = vids; d.show = $('s_show').checked; d.updated = Date.now();
   const photos = [...S.draftPhotos], oldPhotos = S.photos[id]?.list || [];
   S.stock[id] = d; $('sForm').classList.remove('on');
   await put('stock', id, d);

@@ -65,6 +65,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0
 dt{color:var(--mute);font-size:14px;padding-top:2px}dd{margin:0}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.vids{display:grid;gap:12px;margin-bottom:16px}
+.vids iframe{width:100%;border:0;border-radius:12px;background:var(--soft);display:block}
+.vids .yt{aspect-ratio:16/9}.vids .tt{height:740px;max-width:340px;margin:auto}
+.vtag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--ink);color:#fff;margin-top:4px;align-self:start}
 .contact{text-align:center}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:20px 14px 36px}
 </style>
@@ -122,11 +126,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:20px 14px 36px
 
 <dialog id="dlg" aria-labelledby="dTitle">
  <div class="dh"><h3 id="dTitle"></h3><button class="x" id="dClose" aria-label="ปิด">×</button></div>
- <div class="db"><dl id="dInfo"></dl><div class="gal" id="dGal"></div></div>
+ <div class="db"><dl id="dInfo"></dl><div class="vids" id="dVid"></div><div class="gal" id="dGal"></div></div>
 </dialog>
 
 <script type="module">
-import { openStore, esc, num, baht, age, parseD } from './js/store.js';
+import { openStore, esc, num, baht, age, parseD, videoEmbed } from './js/store.js';
 const $ = i => document.getElementById(i);
 const TM = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const thDate = s => { const d = parseD(s); return d ? `${d.getDate()} ${TM[d.getMonth()]} ${d.getFullYear() + 543}` : ''; };
@@ -154,7 +158,7 @@ function draw() {
     <div class="cb"><span class="sp">${esc(x.species)}${x.code ? ' · ' + esc(x.code) : ''}</span><span class="color">${esc(x.color)}</span>
     <span class="meta">${x.birth ? 'อายุ ' + esc(age(x.birth)) : ''}</span>
     <span class="price">${esc(baht(num(x.price)))} <span class="meta">/ตัว</span></span>
-    <span class="left ${num(x.avail) <= 3 ? 'low' : ''}">เหลือ ${esc(num(x.avail))} ตัว</span></div></button>`;
+    <span class="left ${num(x.avail) <= 3 ? 'low' : ''}">เหลือ ${esc(num(x.avail))} ตัว</span>${(x.videos || []).length ? '<span class="vtag">▶ มีวิดีโอ</span>' : ''}</div></button>`;
   }).join('') : '<p class="empty" style="grid-column:1/-1">ตอนนี้ปลาหมดชั่วคราว ติดตามรอบใหม่ได้ที่เพจ</p>';
 }
 function openLot(id) {
@@ -162,6 +166,9 @@ function openLot(id) {
   $('dTitle').textContent = x.species + ' ' + x.color;
   const rows = [['สายพันธุ์', x.species], ['สี / ลาย', x.color], ['รหัส', x.code], ['วันเกิด', x.birth ? thDate(x.birth) + ' (อายุ ' + age(x.birth) + ')' : ''], ['ราคา', baht(num(x.price)) + ' ต่อตัว (ยังไม่รวมค่าส่ง)'], ['เหลือ', num(x.avail) + ' ตัว'], ['รายละเอียด', x.note]].filter(r => r[1]);
   $('dInfo').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  $('dVid').innerHTML = (x.videos || []).map(videoEmbed).filter(Boolean).map(v => v.kind === 'link'
+    ? `<a class="btn alt" href="${esc(v.url)}" target="_blank" rel="noopener">▶ ดูวิดีโอ</a>`
+    : `<iframe class="${v.kind === 'youtube' ? 'yt' : 'tt'}" src="${esc(v.src)}" title="วิดีโอปลา" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`).join('');
   $('dGal').innerHTML = (photos[id]?.list || []).map(img).filter(Boolean).map((u, i) => `<img src="${u}" alt="รูปที่ ${i + 1}">`).join('');
   $('dlg').showModal();
 }
@@ -169,6 +176,7 @@ $('grid').onclick = e => { const c = e.target.closest('.card'); if (c) openLot(c
 $('chips').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { filter = b.dataset.s; draw(); } };
 $('sort').onchange = draw;
 $('dClose').onclick = () => $('dlg').close();
+$('dlg').addEventListener('close', () => { $('dVid').innerHTML = ''; });
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 
 const store = await openStore();
