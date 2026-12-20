@@ -5,12 +5,12 @@
 // ถ้ายังไม่ได้ใส่ firebaseConfig เว็บจะทำงานในโหมดทดลอง (เก็บข้อมูลในเบราว์เซอร์เครื่องนี้เท่านั้น)
 
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCp73-r2vM9oRJjtpzXfU5N0Lg8YEJPL4M",
+  authDomain: "bababoong-admin.firebaseapp.com",
+  projectId: "bababoong-admin",
+  storageBucket: "bababoong-admin.firebasestorage.app",
+  messagingSenderId: "630598127120",
+  appId: "1:630598127120:web:ff6fddff5310f495e68495"
 };
 
 // อีเมลนี้ไม่ต้องมีอยู่จริง ใช้เป็นชื่อบัญชีภายในเท่านั้น (ต้องตรงกับใน firestore.rules)
