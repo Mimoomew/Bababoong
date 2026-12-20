@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Bababoong บะบะบุ๋ง · ปลาบอลลูนและปลาหางนกยูง</title>
+<meta name="description" content="ร้านปลาเล็กๆ ที่เลี้ยงและเพาะเองที่บ้าน ปลาบอลลูนและปลาหางนกยูง ดูสายพันธุ์ สี อายุ ราคา และจำนวนที่มีอยู่ตอนนี้">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-weight:300}
+b,strong{font-weight:500}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav.top{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:980px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;font-size:15px}
+nav.top a:hover{background:var(--soft)}
+main{max-width:980px;margin:auto;padding:0 16px 40px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font-size:clamp(24px,5vw,30px);margin-bottom:14px}
+h3{font-size:18px;font-weight:500;margin-bottom:6px}
+p{margin:0 0 .8em}
+.hero{text-align:center;padding:48px 0 40px}
+.hero img{width:min(200px,52vw);height:auto;aspect-ratio:1;border-radius:50%;display:block;margin:0 auto 14px}
+.hero h1{font-size:clamp(40px,10vw,60px);color:var(--blue)}
+.hero .th{font-size:18px;color:var(--mute);margin:-4px 0 14px}
+.hero .story{max-width:600px;margin:20px auto 0;color:var(--mute);white-space:pre-line}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:400}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:10px}
+.fact{border:1px solid var(--line);border-radius:16px;padding:18px}
+.fact h3{color:var(--blue)}
+.fact ul{margin:0;padding-inline-start:1.1em;font-size:15px;color:var(--mute)}
+.fact li{margin-bottom:4px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.rules{white-space:pre-line;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:15px}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.tools select{width:auto}
+.live{font-size:14px;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-inline-end:6px;vertical-align:middle}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+@media(max-width:470px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:start;padding:0;font:inherit;font-weight:300;color:inherit;display:flex;flex-direction:column;min-height:0}
+.card:hover{border-color:var(--sky);background:#fff}
+.cover{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:13px}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.sp{font-size:13px;color:var(--mute)}
+.color{font-weight:500;font-size:16px;line-height:1.35}
+.price{font-weight:500;font-size:17px;margin-top:6px}
+.meta{font-size:13px;color:var(--mute)}
+.left{font-size:13px;color:var(--ok)}.left.low{color:var(--red)}
+dialog{border:0;border-radius:18px;padding:0;width:min(620px,94vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:#16233b80}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.dh h3{margin:0}
+.x{width:44px;height:44px;border-radius:50%;font-size:22px;padding:0;line-height:1}
+.db{padding:16px 18px 22px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 16px}
+dt{color:var(--mute);font-size:14px;padding-top:2px}dd{margin:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.contact{text-align:center}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:20px 14px 36px}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in">
+<a href="#home">หน้าแรก</a><a href="#menu">ปลาที่มีขาย</a><a href="#care">วิธีเลี้ยง</a><a href="#order">การสั่งซื้อและจัดส่ง</a><a href="#contact">ติดต่อ</a>
+</div></nav>
+<main>
+<section id="home" class="hero">
+ <img src="logo.jpg" alt="โลโก้ Bababoong" width="512" height="512">
+ <h1 class="brand">Bababoong</h1>
+ <p class="th">บะบะบุ๋ง · ปลาบอลลูนและปลาหางนกยูง</p>
+ <div class="btns"><a class="btn" href="#menu">ดูปลาที่มีขาย</a><a class="btn alt" href="#contact">ติดต่อร้าน</a></div>
+ <p class="story" id="story">ร้านเล็กๆ ที่เริ่มจากการเลี้ยงปลาในบ้านเป็นงานอดิเรก จนปลาออกลูกเยอะ เลยอยากส่งต่อน้องๆ ไปอยู่บ้านใหม่ที่พร้อมดูแล</p>
+</section>
+
+<section id="menu">
+ <h2>ปลาที่มีขายตอนนี้</h2>
+ <div class="tools">
+  <div class="chips" id="chips"></div>
+  <label style="flex-direction:row;align-items:center;gap:8px">เรียงตาม <select id="sort"><option value="sp">สายพันธุ์</option><option value="p">ราคา ต่ำ → สูง</option><option value="-p">ราคา สูง → ต่ำ</option><option value="age">อายุน้อย → มาก</option></select></label>
+ </div>
+ <p class="live" id="live"><span class="dot"></span>กำลังโหลด…</p>
+ <div class="grid" id="grid"></div>
+ <p class="note">ราคาต่อตัว เป็นบาท ยังไม่รวมค่าจัดส่ง · จำนวนอัปเดตสดจากหลังร้าน กดที่การ์ดเพื่อดูรายละเอียด</p>
+</section>
+
+<section id="care">
+ <h2>วิธีเลี้ยงเบื้องต้น</h2>
+ <p>ปลาบอลลูนและปลาหางนกยูงเป็นปลาออกลูกเป็นตัว เลี้ยงง่าย เหมาะกับมือใหม่ ขอแค่น้ำสะอาดและไม่ให้อาหารเยอะเกิน</p>
+ <div class="facts">
+  <div class="fact"><h3>ปลาบอลลูน</h3><ul><li>อุณหภูมิน้ำ 24–28 °C</li><li>ชอบน้ำค่อนข้างกระด้าง pH 7.0–8.0 ใส่เกลือเล็กน้อยได้</li><li>ตู้ 10 แกลลอนขึ้นไปสำหรับ 3–4 ตัว</li><li>นิสัยสงบ เลี้ยงรวมกับปลาเล็กนิสัยดีได้</li></ul></div>
+  <div class="fact"><h3>ปลาหางนกยูง</h3><ul><li>อุณหภูมิน้ำ 22–28 °C</li><li>pH 7.0–7.8 พักน้ำประปาก่อนใช้</li><li>ไม่ควรเลี้ยงกับปลาที่ชอบกัดครีบ</li><li>ตัวผู้ 1 ต่อตัวเมีย 2–3 ช่วยให้ตัวเมียไม่เครียด</li></ul></div>
+  <div class="fact"><h3>อาหาร</h3><ul><li>อาหารเม็ดเล็กหรือแผ่น วันละ 1–2 ครั้ง</li><li>ให้แค่พอกินหมดใน 2–3 นาที</li><li>เสริมไรแดงหรืออาหารสดได้สัปดาห์ละครั้ง</li></ul></div>
+  <div class="fact"><h3>น้ำและตู้</h3><ul><li>เปลี่ยนน้ำ 20–30% สัปดาห์ละครั้ง</li><li>ใช้กรองฟองน้ำหรือกรองที่น้ำไหลเบาๆ</li><li>ใส่ต้นไม้น้ำไว้ให้ลูกปลาหลบ</li></ul></div>
+  <div class="fact"><h3>ได้รับปลาแล้ว</h3><ul><li>ลอยถุงในตู้ 15–20 นาทีให้อุณหภูมิเท่ากัน</li><li>ค่อยๆ เติมน้ำในตู้ลงถุงทีละน้อย</li><li>ช้อนปลาลงตู้ ไม่เทน้ำในถุงลงไป</li><li>วันแรกงดอาหาร</li></ul></div>
+ </div>
+</section>
+
+<section id="order">
+ <h2>การสั่งซื้อและจัดส่ง</h2>
+ <div class="rules" id="rules">ทักแชทเพื่อจองปลา แจ้งสายพันธุ์ สี และจำนวน
+จัดส่งด้วย EMS ไปรษณีย์ไทย แพ็กในกล่องโฟมพร้อมถุงออกซิเจน
+ค่าส่งคิดตามน้ำหนักจริงรวมค่ากล่องโฟม</div>
+</section>
+
+<section id="contact" class="contact">
+ <h2>ติดต่อร้าน</h2>
+ <p>สอบถามหรือสั่งซื้อได้ทางช่องทางด้านล่าง</p>
+ <div class="btns" id="links"><span class="mute">ช่องทางติดต่อจะขึ้นที่นี่</span></div>
+</section>
+</main>
+<footer>© Bababoong บะบะบุ๋ง</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+ <div class="dh"><h3 id="dTitle"></h3><button class="x" id="dClose" aria-label="ปิด">×</button></div>
+ <div class="db"><dl id="dInfo"></dl><div class="gal" id="dGal"></div></div>
+</dialog>
+
+<script type="module">
+import { openStore, esc, num, baht, age, parseD } from './js/store.js';
+const $ = i => document.getElementById(i);
+const TM = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const thDate = s => { const d = parseD(s); return d ? `${d.getDate()} ${TM[d.getMonth()]} ${d.getFullYear() + 543}` : ''; };
+let items = {}, photos = {}, filter = '';
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+const img = u => /^data:image\/(jpeg|png|webp);base64,/.test(u || '') ? u : '';
+
+function list() {
+  const k = $('sort').value;
+  return Object.entries(items).map(([id, x]) => ({ id, ...x }))
+    .filter(x => x.show !== false && num(x.avail) > 0 && (!filter || x.species === filter))
+    .sort((a, b) => k === 'p' ? num(a.price) - num(b.price) : k === '-p' ? num(b.price) - num(a.price)
+      : k === 'age' ? (b.birth || '').localeCompare(a.birth || '')
+      : (a.species || '').localeCompare(b.species || '', 'th') || (a.color || '').localeCompare(b.color || '', 'th'));
+}
+function draw() {
+  const all = Object.values(items).filter(x => x.show !== false && num(x.avail) > 0);
+  const sp = [...new Set(all.map(x => x.species))];
+  $('chips').innerHTML = ['', ...sp].map(s => `<button class="sm" aria-pressed="${s === filter}" data-s="${esc(s)}">${s ? esc(s) : 'ทั้งหมด'}</button>`).join('');
+  const L = list();
+  $('grid').innerHTML = L.length ? L.map(x => {
+    const p = img(photos[x.id]?.list?.[0]);
+    return `<button class="card" data-id="${esc(x.id)}">
+    <div class="cover">${p ? `<img src="${p}" alt="" loading="lazy">` : 'ยังไม่มีรูป'}</div>
+    <div class="cb"><span class="sp">${esc(x.species)}${x.code ? ' · ' + esc(x.code) : ''}</span><span class="color">${esc(x.color)}</span>
+    <span class="meta">${x.birth ? 'อายุ ' + esc(age(x.birth)) : ''}</span>
+    <span class="price">${esc(baht(num(x.price)))} <span class="meta">/ตัว</span></span>
+    <span class="left ${num(x.avail) <= 3 ? 'low' : ''}">เหลือ ${esc(num(x.avail))} ตัว</span></div></button>`;
+  }).join('') : '<p class="empty" style="grid-column:1/-1">ตอนนี้ปลาหมดชั่วคราว ติดตามรอบใหม่ได้ที่เพจ</p>';
+}
+function openLot(id) {
+  const x = items[id]; if (!x) return;
+  $('dTitle').textContent = x.species + ' ' + x.color;
+  const rows = [['สายพันธุ์', x.species], ['สี / ลาย', x.color], ['รหัส', x.code], ['วันเกิด', x.birth ? thDate(x.birth) + ' (อายุ ' + age(x.birth) + ')' : ''], ['ราคา', baht(num(x.price)) + ' ต่อตัว (ยังไม่รวมค่าส่ง)'], ['เหลือ', num(x.avail) + ' ตัว'], ['รายละเอียด', x.note]].filter(r => r[1]);
+  $('dInfo').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  $('dGal').innerHTML = (photos[id]?.list || []).map(img).filter(Boolean).map((u, i) => `<img src="${u}" alt="รูปที่ ${i + 1}">`).join('');
+  $('dlg').showModal();
+}
+$('grid').onclick = e => { const c = e.target.closest('.card'); if (c) openLot(c.dataset.id); };
+$('chips').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { filter = b.dataset.s; draw(); } };
+$('sort').onchange = draw;
+$('dClose').onclick = () => $('dlg').close();
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+
+const store = await openStore();
+const fail = () => { $('live').textContent = 'โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชอีกครั้ง'; };
+store.subscribe('shop', m => { items = m; $('live').innerHTML = '<span class="dot"></span>อัปเดตสดจากหลังร้าน'; draw(); }, fail);
+store.subscribe('photos', m => { photos = m; draw(); }, () => {});
+store.subscribeDoc('site', 'main', s => {
+  if (!s) return;
+  if (s.story) $('story').textContent = s.story;
+  if (s.rules) $('rules').textContent = s.rules;
+  const links = [['Facebook', s.facebook], ['LINE', s.line], ['Instagram', s.instagram], ['TikTok', s.tiktok]].filter(l => safeUrl(l[1]));
+  $('links').innerHTML = links.map(l => `<a class="btn" href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]}</a>`).join('') || '<span class="mute">ยังไม่ได้ใส่ช่องทางติดต่อ</span>';
+}, () => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>หลังร้าน · Bababoong</title>
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+nav.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:24px}
+nav.tabs a{flex:none;padding:12px 14px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current]{color:var(--ink);border-color:var(--ink);font-weight:500}
+main{padding-bottom:60px}
+section[data-v]{display:none}section[data-v].on{display:block}
+h2{font-size:22px;margin-bottom:14px}h3{font-size:17px;margin-bottom:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:30px;font-weight:600;line-height:1.2}
+.kpi span{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--blue)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--soft);white-space:nowrap}
+.p-รอชำระ{background:#fff3c4;color:#6b5000}.p-ชำระแล้ว{background:#e3edfb;color:#1d4b8f}.p-ส่งแล้ว{background:#dff3e7;color:#185c37}.p-ยกเลิก{background:#f8e1de;color:#7a1f14}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:15px}
+.sum b{text-align:end;font-weight:500;font-variant-numeric:tabular-nums}
+.sum .t{font-weight:600;font-size:17px;border-top:1px solid var(--line);padding-top:6px}
+.it{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:8px}
+@media(max-width:600px){.it{grid-template-columns:1fr 1fr auto}.it label:first-child{grid-column:1/-1}}
+.warn{color:var(--red);font-size:14px}
+.form{display:none}.form.on{display:block}
+.big{font-size:34px;font-weight:600}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs div{position:relative}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
+.thumbs button{position:absolute;top:2px;right:2px;min-height:28px;width:28px;padding:0;border-radius:50%;font-size:14px}
+#gate{max-width:420px;margin:12vh auto;text-align:center}
+#gate img{width:120px;border-radius:50%}
+.banner{background:#fff3c4;padding:10px 14px;border-radius:10px;margin:14px 0;font-size:14px;display:none}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><img src="logo.jpg" alt=""><span class="brand">Bababoong</span><span class="mute">หลังร้าน</span><span class="sp"></span><a href="index.html" target="_blank" class="mute">ดูหน้าร้าน ↗</a><span class="mute" id="who"></span><button class="sm" id="out" hidden>ออกจากระบบ</button></div></div>
+
+<div id="gate" class="wrap">
+ <img src="logo.jpg" alt="">
+ <h2 style="margin:16px 0 8px">หลังร้าน Bababoong</h2>
+ <p class="mute" id="gateMsg">กำลังตรวจสอบ…</p>
+ <button class="pri" id="in" hidden>เข้าสู่ระบบด้วย Google</button>
+</div>
+
+<main class="wrap" id="app" hidden>
+<div class="banner" id="banner"></div>
+<nav class="tabs"><a href="#overview">ภาพรวม</a><a href="#stock">สต๊อกปลา</a><a href="#orders">ออเดอร์</a><a href="#shipping">ค่าส่ง</a><a href="#config">ตั้งค่า</a></nav>
+
+<section data-v="overview">
+ <div class="kpis" id="kpis"></div>
+ <div class="two">
+  <div class="box"><h3>ยอดขาย 6 เดือนล่าสุด</h3><div class="bars" id="bSales"></div></div>
+  <div class="box"><h3>ปลาที่เพาะได้ต่อเดือน</h3><div class="bars" id="bProd"></div><p class="mute">นับจากล็อตที่มาจากการเพาะเอง ตามเดือนเกิด</p></div>
+  <div class="box"><h3>พร้อมขายตามสายพันธุ์และสี</h3><div class="bars" id="bAvail"></div></div>
+  <div class="box"><h3>ขายดี (จำนวนตัว)</h3><div class="bars" id="bBest"></div></div>
+ </div>
+ <div class="box"><h3>ออเดอร์ที่ยังไม่ได้ส่ง</h3><div id="pending"></div></div>
+</section>
+
+<section data-v="stock">
+ <div class="head"><h2>สต๊อกปลา</h2><button class="pri" id="sNew">+ เพิ่มล็อตปลา</button></div>
+ <form class="box form" id="sForm">
+  <h3 id="sTitle">เพิ่มล็อตปลา</h3>
+  <input type="hidden" id="s_id">
+  <div class="grid">
+   <label>สายพันธุ์<input id="s_species" list="spList" required placeholder="เช่น ปลาบอลลูน"></label>
+   <label>สี / ลาย<input id="s_color" required placeholder="เช่น ขาวลายดำ"></label>
+   <label>รหัสล็อต<input id="s_code" placeholder="เว้นว่างได้"></label>
+   <label>วันเกิด (โดยประมาณ)<input id="s_birth" type="date"></label>
+   <label>ที่มา<select id="s_source"><option>เพาะเอง</option><option>ซื้อมา</option></select></label>
+   <label>จำนวนทั้งหมด (ตัว)<input id="s_qty" type="number" min="0" inputmode="numeric" required></label>
+   <label>ตาย / คัดออก (ตัว)<input id="s_dead" type="number" min="0" inputmode="numeric" value="0"></label>
+   <label>ราคาต่อตัว (บาท)<input id="s_price" type="number" min="0" step="any" inputmode="decimal" required></label>
+   <label>ตู้ / บ่อ<input id="s_tank" placeholder="ไม่โชว์ลูกค้า"></label>
+  </div>
+  <label style="margin-top:10px">รายละเอียดสำหรับลูกค้า<input id="s_note" placeholder="เช่น ครีบยาว สีสด"></label>
+  <label class="chk"><input type="checkbox" id="s_show" checked> แสดงบนหน้าร้าน</label>
+  <label>รูปปลา (ไม่เกิน 4 รูป)<input type="file" id="s_photo" accept="image/*" multiple></label>
+  <div class="thumbs" id="sThumbs"></div>
+  <div class="row" style="margin-top:14px"><button class="pri" type="submit">บันทึก</button><button type="button" id="sCancel">ยกเลิก</button><button type="button" class="del" id="sDel" hidden>ลบล็อตนี้</button></div>
+ </form>
+ <div class="row" style="margin-bottom:10px"><input id="sSearch" placeholder="ค้นหาสายพันธุ์ สี ตู้" style="flex:1 1 220px"><label class="chk"><input type="checkbox" id="sHide"> ซ่อนล็อตที่หมดแล้ว</label></div>
+ <div id="sTable"></div>
+</section>
+
+<section data-v="orders">
+ <div class="head"><h2>ออเดอร์</h2><div class="row"><button id="oCsv">คัดลอกเป็น CSV</button><button class="pri" id="oNew">+ ออเดอร์ใหม่</button></div></div>
+ <form class="box form" id="oForm">
+  <h3 id="oTitle">ออเดอร์ใหม่</h3>
+  <input type="hidden" id="o_id">
+  <div class="grid">
+   <label>เลขออเดอร์<input id="o_no" required></label>
+   <label>วันที่<input id="o_date" type="date" required></label>
+   <label>ชื่อลูกค้า<input id="o_name" required></label>
+   <label>เบอร์โทร<input id="o_phone" inputmode="tel"></label>
+   <label>ช่องทาง<input id="o_channel" list="chList" placeholder="Facebook, LINE…"></label>
+   <label>สถานะ<select id="o_status"><option>รอชำระ</option><option>ชำระแล้ว</option><option>ส่งแล้ว</option><option>ยกเลิก</option></select></label>
+  </div>
+  <label style="margin-top:10px">ที่อยู่จัดส่ง<textarea id="o_addr" style="min-height:64px"></textarea></label>
+  <h3 style="margin-top:18px">รายการปลา</h3>
+  <div id="oItems"></div>
+  <button type="button" class="sm" id="oAddItem">+ เพิ่มรายการ</button>
+  <h3 style="margin-top:18px">จัดส่ง EMS</h3>
+  <div class="grid">
+   <label>กล่องโฟม<select id="o_box"></select></label>
+   <label>น้ำหนักรวม (กรัม)<input id="o_weight" type="number" min="0" inputmode="numeric" placeholder="ชั่งหลังแพ็ก"></label>
+   <label>ค่าแพ็กอื่นๆ (บาท)<input id="o_extra" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+   <label class="chk" style="align-self:end"><input type="checkbox" id="o_remote"> พื้นที่ห่างไกล</label>
+   <label>ค่าส่งที่เก็บลูกค้า<input id="o_shipCharge" type="number" min="0" step="any" inputmode="decimal" placeholder="ว่าง = เท่าต้นทุน"></label>
+   <label>ส่วนลด (บาท)<input id="o_disc" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+   <label>เลขพัสดุ<input id="o_track"></label>
+  </div>
+  <label style="margin-top:10px">หมายเหตุ<input id="o_note"></label>
+  <div class="box" style="margin:14px 0;background:var(--soft);border:0"><div class="sum" id="oSum"></div></div>
+  <div class="row"><button class="pri" type="submit">บันทึกออเดอร์</button><button type="button" id="oCancel">ยกเลิก</button><button type="button" class="del" id="oDel" hidden>ลบออเดอร์</button></div>
+ </form>
+ <div class="row" style="margin-bottom:10px"><input id="oSearch" placeholder="ค้นหาเลขออเดอร์ ชื่อ เบอร์" style="flex:1 1 220px">
+  <select id="oFilter" style="width:auto"><option value="">ทุกสถานะ</option><option>รอชำระ</option><option>ชำระแล้ว</option><option>ส่งแล้ว</option><option>ยกเลิก</option></select></div>
+ <div id="oTable"></div><p class="mute" id="csvMsg"></p>
+</section>
+
+<section data-v="shipping">
+ <div class="two">
+  <div class="box"><h2>คำนวณค่าส่ง EMS</h2>
+   <div class="grid">
+    <label>น้ำหนัก (กรัม)<input id="c_weight" type="number" min="0" inputmode="numeric" value="1500"></label>
+    <label>กล่องโฟม<select id="c_box"></select></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="c_remote"> พื้นที่ห่างไกล</label>
+   </div>
+   <div class="big" id="cTotal" style="margin:16px 0 6px"></div><div class="sum" id="cSum"></div>
+  </div>
+  <div class="box"><h3>ตารางค่าส่งที่ใช้อยู่</h3><div class="scroll" id="rateTable"></div></div>
+ </div>
+</section>
+
+<section data-v="config">
+ <h2>ตั้งค่า</h2>
+ <div class="two">
+  <div class="box"><h3>หน้าร้าน (ลูกค้าเห็น)</h3>
+   <label>เรื่องราวของร้าน<textarea id="w_story"></textarea></label>
+   <label style="margin-top:10px">การสั่งซื้อและจัดส่ง<textarea id="w_rules" style="min-height:120px"></textarea></label>
+   <div class="grid" style="margin-top:10px">
+    <label>ลิงก์ Facebook<input id="w_facebook" placeholder="https://…"></label>
+    <label>ลิงก์ LINE<input id="w_line" placeholder="https://…"></label>
+    <label>ลิงก์ Instagram<input id="w_instagram" placeholder="https://…"></label>
+    <label>ลิงก์ TikTok<input id="w_tiktok" placeholder="https://…"></label>
+   </div>
+   <div class="row" style="margin-top:12px"><button class="pri" id="wSave">บันทึกหน้าร้าน</button><span class="mute" id="wMsg"></span></div>
+  </div>
+  <div class="box"><h3>ค่าส่งและกล่องโฟม</h3>
+   <p class="mute">ตาราง EMS หนึ่งบรรทัดต่อช่วง: น้ำหนักไม่เกิน (กรัม) เว้นวรรค ราคา (บาท)</p>
+   <textarea id="g_rates" style="min-height:200px"></textarea>
+   <div class="grid" style="margin-top:10px">
+    <label>ค่าน้ำมันเพิ่มต่อชิ้น<input id="g_fuel" type="number" min="0" step="any"></label>
+    <label>ค่าพื้นที่ห่างไกล<input id="g_remote" type="number" min="0" step="any"></label>
+   </div>
+   <p class="mute" style="margin-top:10px">กล่องโฟม หนึ่งบรรทัดต่อกล่อง: ชื่อ | ราคา | น้ำหนักแพ็กโดยประมาณ (กรัม)</p>
+   <textarea id="g_boxes"></textarea>
+   <p class="mute" style="margin-top:10px">สายพันธุ์ที่ใช้บ่อย หนึ่งบรรทัดต่อชื่อ</p>
+   <textarea id="g_species"></textarea>
+   <div class="row" style="margin-top:12px"><button class="pri" id="gSave">บันทึกการตั้งค่า</button><button id="resync">ซิงก์หน้าร้านใหม่ทั้งหมด</button><span class="mute" id="gMsg"></span></div>
+  </div>
+ </div>
+</section>
+</main>
+<datalist id="spList"></datalist>
+<datalist id="chList"><option>Facebook</option><option>LINE</option><option>TikTok</option><option>Instagram</option><option>หน้าร้าน</option></datalist>
+
+<script type="module">
+import { openStore, esc, num, baht, pad, today, parseD, age } from './js/store.js';
+const $ = i => document.getElementById(i);
+const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const monthLabel = k => { const [y, m] = k.split('-').map(Number); return MONTHS[m - 1] + ' ' + String(y + 543).slice(2); };
+const thDate = s => { const d = parseD(s); return d ? d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + String(d.getFullYear() + 543).slice(2) : ''; };
+
+// ค่าเริ่มต้น: ตาราง EMS ในประเทศ 2568 + ค่าน้ำมัน 3 บาท/ชิ้น (ตั้งแต่ 16 เม.ย. 2569)
+const DEF = {
+  rates: [[20,32],[100,37],[250,42],[500,52],[1000,67],[1500,82],[2000,97],[2500,100],[3000,105],[3500,110],[4000,120],[4500,120],[5000,120],[5500,130],[6000,140],[6500,150],[7000,160],[7500,170],[8000,180],[8500,190],[9000,200],[9500,210],[10000,220],[10500,230],[11000,230],[11500,240],[12000,240],[12500,250],[13000,250],[13500,260],[14000,260],[14500,270],[15000,270],[15500,280],[16000,280],[16500,290],[17000,290],[17500,300],[18000,300],[18500,310],[19000,310],[19500,320],[20000,320]],
+  fuel: 3, remote: 15,
+  boxes: [{ name: 'กล่องโฟมเล็ก', price: 25, g: 1500 }, { name: 'กล่องโฟมกลาง', price: 35, g: 3000 }, { name: 'กล่องโฟมใหญ่', price: 45, g: 5000 }],
+  species: ['ปลาบอลลูน', 'ปลาหางนกยูง']
+};
+const S = { stock: {}, orders: {}, photos: {}, cfg: null, site: null, items: [], draftPhotos: [] };
+const cfg = () => S.cfg || DEF;
+let store;
+
+const showErr = e => { const b = $('banner'); b.style.display = 'block'; b.textContent = 'บันทึกไม่สำเร็จ (' + (e?.code || e?.message || 'error') + ') ลองใหม่อีกครั้ง'; };
+const put = (col, id, data) => store.set(col, id, data).catch(showErr);
+const del = (col, id) => store.remove(col, id).catch(showErr);
+
+// ---------- คำนวณ ----------
+const soldByLot = skip => { const m = {}; for (const [id, o] of Object.entries(S.orders)) { if (o.status === 'ยกเลิก' || id === skip) continue; for (const it of o.items || []) if (it.lot) m[it.lot] = (m[it.lot] || 0) + num(it.qty); } return m; };
+const avail = (id, skip) => { const l = S.stock[id]; return l ? num(l.qty) - num(l.dead) - (soldByLot(skip)[id] || 0) : 0; };
+const ems = (g, remote) => {
+  const c = cfg(); g = num(g); if (g <= 0) return { ok: false, msg: 'ใส่น้ำหนัก', total: 0 };
+  const r = [...c.rates].sort((a, b) => a[0] - b[0]).find(x => g <= x[0]);
+  if (!r) return { ok: false, msg: 'เกินน้ำหนักสูงสุด', total: 0 };
+  const rem = remote ? num(c.remote) : 0; return { ok: true, base: r[1], fuel: num(c.fuel), rem, total: r[1] + num(c.fuel) + rem, bracket: r[0] };
+};
+const orderCalc = o => {
+  const fish = (o.items || []).reduce((s, i) => s + num(i.qty) * num(i.price), 0);
+  const count = (o.items || []).reduce((s, i) => s + num(i.qty), 0);
+  const e = ems(o.weight, o.remote), box = num(o.boxPrice), extra = num(o.extra);
+  const shipCost = e.total + box + extra;
+  const shipCharge = o.shipCharge === '' || o.shipCharge == null ? shipCost : num(o.shipCharge);
+  const total = fish + shipCharge - num(o.disc);
+  return { fish, count, e, box, extra, shipCost, shipCharge, total, net: total - shipCost };
+};
+
+// ---------- ซิงก์หน้าร้าน (ข้อมูลที่ลูกค้าเห็นเท่านั้น) ----------
+const publicLot = id => { const l = S.stock[id]; return { species: l.species, color: l.color, code: l.code || '', birth: l.birth || '', price: num(l.price), note: l.note || '', show: l.show !== false, avail: Math.max(0, avail(id)) }; };
+const syncLots = async ids => { for (const id of new Set(ids)) { if (S.stock[id]) await put('shop', id, publicLot(id)); else await del('shop', id); } };
+
+// ---------- แสดงผล ----------
+const barList = (rows, fmt = v => v.toLocaleString('th-TH')) => { if (!rows.length) return '<p class="mute">ยังไม่มีข้อมูล</p>'; const max = Math.max(...rows.map(r => r[1]), 1); return rows.map(r => `<div class="bar"><span>${esc(r[0])}</span><i style="width:${Math.max(2, r[1] / max * 100)}%"></i><b>${esc(fmt(r[1]))}</b></div>`).join(''); };
+function render() {
+  const c = cfg();
+  $('spList').innerHTML = [...new Set([...(c.species || []), ...Object.values(S.stock).map(s => s.species)])].map(s => `<option value="${esc(s)}">`).join('');
+  boxOptions(); renderStock(); renderOrders(); renderOverview(); calcShip();
+  if ($('oForm').classList.contains('on')) orderSummary();
+}
+function renderOverview() {
+  const sold = soldByLot(), lots = Object.entries(S.stock);
+  const availTotal = lots.reduce((s, [id, l]) => s + Math.max(0, num(l.qty) - num(l.dead) - (sold[id] || 0)), 0);
+  const now = new Date(), mk = now.getFullYear() + '-' + pad(now.getMonth() + 1);
+  const live = Object.values(S.orders).filter(o => o.status !== 'ยกเลิก');
+  const thisM = live.filter(o => (o.date || '').startsWith(mk));
+  const pend = Object.entries(S.orders).filter(([, o]) => o.status !== 'ยกเลิก' && o.status !== 'ส่งแล้ว');
+  $('kpis').innerHTML = [[availTotal.toLocaleString('th-TH'), 'ตัว พร้อมขาย'], [baht(thisM.reduce((s, o) => s + orderCalc(o).total, 0)), 'ยอดขายเดือนนี้'], [thisM.reduce((s, o) => s + orderCalc(o).count, 0), 'ตัวที่ขายเดือนนี้'], [pend.length, 'ออเดอร์รอส่ง']].map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${k[1]}</span></div>`).join('');
+  const months = []; for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(d.getFullYear() + '-' + pad(d.getMonth() + 1)); }
+  $('bSales').innerHTML = barList(months.map(m => [monthLabel(m), live.filter(o => (o.date || '').startsWith(m)).reduce((s, o) => s + orderCalc(o).total, 0)]), baht);
+  $('bProd').innerHTML = barList(months.map(m => [monthLabel(m), Object.values(S.stock).filter(l => l.source === 'เพาะเอง' && (l.birth || '').startsWith(m)).reduce((s, l) => s + num(l.qty), 0)]), v => v + ' ตัว');
+  const ag = {}; lots.forEach(([id, l]) => { const k = l.species + ' · ' + l.color; ag[k] = (ag[k] || 0) + Math.max(0, num(l.qty) - num(l.dead) - (sold[id] || 0)); });
+  $('bAvail').innerHTML = barList(Object.entries(ag).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 10), v => v + ' ตัว');
+  const bs = {}; live.forEach(o => (o.items || []).forEach(i => { const k = i.species + ' · ' + i.color; bs[k] = (bs[k] || 0) + num(i.qty); }));
+  $('bBest').innerHTML = barList(Object.entries(bs).sort((a, b) => b[1] - a[1]).slice(0, 8), v => v + ' ตัว');
+  $('pending').innerHTML = pend.length ? orderTable(pend) : '<p class="mute">ส่งครบทุกออเดอร์แล้ว</p>';
+}
+function renderStock() {
+  const q = $('sSearch').value.trim().toLowerCase(), hide = $('sHide').checked, sold = soldByLot();
+  const rows = Object.entries(S.stock).map(([id, l]) => ({ id, l, a: num(l.qty) - num(l.dead) - (sold[id] || 0), s: sold[id] || 0 }))
+    .filter(r => (!hide || r.a > 0) && (!q || [r.l.species, r.l.color, r.l.tank, r.l.code, r.l.note].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (a.l.species || '').localeCompare(b.l.species || '', 'th') || (b.l.birth || '').localeCompare(a.l.birth || ''));
+  $('sTable').innerHTML = rows.length ? `<table class="stack"><thead><tr><th>สายพันธุ์</th><th>สี / ลาย</th><th>อายุ</th><th>ที่มา</th><th class="n">พร้อมขาย</th><th class="n">ขายแล้ว</th><th class="n">ราคา/ตัว</th><th>หน้าร้าน</th></tr></thead><tbody>${rows.map(r => `<tr class="click" data-lot="${esc(r.id)}" tabindex="0"><td><b>${esc(r.l.species)}</b>${r.l.code ? ' <span class="mute">' + esc(r.l.code) + '</span>' : ''}</td><td>${esc(r.l.color)}</td><td>${esc(age(r.l.birth))}</td><td>${esc(r.l.source)}</td><td class="n"><b style="color:${r.a <= 0 ? 'var(--red)' : 'inherit'}">${r.a}</b> / ${num(r.l.qty) - num(r.l.dead)}</td><td class="n">${r.s}</td><td class="n">${esc(baht(num(r.l.price)))}</td><td>${r.l.show === false ? '<span class="mute">ซ่อน</span>' : 'แสดง'}</td></tr>`).join('')}</tbody></table>` : `<p class="empty">${Object.keys(S.stock).length ? 'ไม่พบล็อตที่ค้นหา' : 'ยังไม่มีปลาในสต๊อก กด "+ เพิ่มล็อตปลา" เพื่อเริ่ม'}</p>`;
+}
+function orderTable(list) {
+  return `<table class="stack"><thead><tr><th>เลขออเดอร์</th><th>วันที่</th><th>ลูกค้า</th><th>รายการ</th><th class="n">ยอดรวม</th><th>สถานะ</th></tr></thead><tbody>${list.sort((a, b) => (b[1].date || '').localeCompare(a[1].date || '') || (b[1].no || '').localeCompare(a[1].no || '')).map(([id, o]) => `<tr class="click" data-ord="${esc(id)}" tabindex="0"><td><b>${esc(o.no)}</b></td><td>${esc(thDate(o.date))}</td><td>${esc(o.name)}</td><td>${esc((o.items || []).map(i => i.species + ' ' + i.color + ' ×' + i.qty).join(', '))}</td><td class="n">${esc(baht(orderCalc(o).total))}</td><td><span class="pill p-${esc(o.status)}">${esc(o.status)}</span></td></tr>`).join('')}</tbody></table>`;
+}
+function renderOrders() {
+  const q = $('oSearch').value.trim().toLowerCase(), f = $('oFilter').value;
+  const list = Object.entries(S.orders).filter(([, o]) => (!f || o.status === f) && (!q || [o.no, o.name, o.phone, o.track].join(' ').toLowerCase().includes(q)));
+  $('oTable').innerHTML = list.length ? orderTable(list) : `<p class="empty">${Object.keys(S.orders).length ? 'ไม่พบออเดอร์ที่ค้นหา' : 'ยังไม่มีออเดอร์ กด "+ ออเดอร์ใหม่" เพื่อเริ่ม'}</p>`;
+}
+function boxOptions() {
+  const b = cfg().boxes || [];
+  for (const id of ['o_box', 'c_box']) { const el = $(id), v = el.value; el.innerHTML = '<option value="">ไม่ใช้กล่องโฟม</option>' + b.map((x, i) => `<option value="${i}">${esc(x.name)} (${esc(baht(num(x.price)))})</option>`).join(''); if (!el.dataset.init) { el.value = b.length ? '0' : ''; el.dataset.init = 1; } else el.value = (v === '' || +v < b.length) ? v : ''; }
+}
+function calcShip() {
+  const c = cfg(), b = c.boxes?.[$('c_box').value], e = ems($('c_weight').value, $('c_remote').checked), box = b ? num(b.price) : 0;
+  $('cTotal').textContent = e.ok ? baht(e.total + box) : e.msg;
+  $('cSum').innerHTML = e.ok ? `<span>EMS (ไม่เกิน ${esc(e.bracket.toLocaleString('th-TH'))} ก.)</span><b>${esc(baht(e.base))}</b><span>ค่าน้ำมันเพิ่ม</span><b>${esc(baht(e.fuel))}</b>${e.rem ? `<span>พื้นที่ห่างไกล</span><b>${esc(baht(e.rem))}</b>` : ''}<span>${esc(b ? b.name : 'กล่องโฟม')}</span><b>${esc(baht(box))}</b><span class="t">รวมค่าส่ง</span><b class="t">${esc(baht(e.total + box))}</b>` : '';
+  $('rateTable').innerHTML = `<table><thead><tr><th>น้ำหนักไม่เกิน</th><th class="n">ราคา</th><th class="n">รวมค่าน้ำมัน</th></tr></thead><tbody>${[...c.rates].sort((a, b) => a[0] - b[0]).map(r => `<tr${e.ok && r[0] === e.bracket ? ' style="background:#fff3c4"' : ''}><td>${esc(r[0] >= 1000 ? (r[0] / 1000) + ' กก.' : r[0] + ' กรัม')}</td><td class="n">${esc(baht(r[1]))}</td><td class="n">${esc(baht(r[1] + num(c.fuel)))}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ---------- สต๊อก ----------
+const SF = ['species', 'color', 'code', 'birth', 'source', 'qty', 'dead', 'price', 'tank', 'note'];
+const drawThumbs = () => { $('sThumbs').innerHTML = S.draftPhotos.map((u, i) => `<div><img src="${u}" alt=""><button type="button" data-rmp="${i}" aria-label="ลบรูป">×</button></div>`).join(''); };
+function openStock(id) {
+  const l = id ? S.stock[id] : { source: 'เพาะเอง', dead: 0, birth: today() };
+  $('s_id').value = id || ''; SF.forEach(k => $('s_' + k).value = l[k] ?? ''); $('s_show').checked = l.show !== false;
+  S.draftPhotos = [...(id && S.photos[id]?.list || [])]; drawThumbs(); $('s_photo').value = '';
+  $('sTitle').textContent = id ? 'แก้ไขล็อตปลา' : 'เพิ่มล็อตปลา'; $('sDel').hidden = !id;
+  $('sForm').classList.add('on'); $('sForm').scrollIntoView({ block: 'start' }); $('s_species').focus();
+}
+const shrink = file => new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const s = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.75)); }; im.onerror = rej; im.src = u; });
+$('s_photo').onchange = async e => { for (const f of [...e.target.files]) { if (S.draftPhotos.length >= 4) break; try { S.draftPhotos.push(await shrink(f)); } catch {} } e.target.value = ''; drawThumbs(); };
+$('sThumbs').onclick = e => { const i = e.target.dataset.rmp; if (i != null) { S.draftPhotos.splice(+i, 1); drawThumbs(); } };
+$('sNew').onclick = () => openStock();
+$('sCancel').onclick = () => $('sForm').classList.remove('on');
+$('sForm').onsubmit = async e => {
+  e.preventDefault();
+  const id = $('s_id').value || ('lot' + Date.now().toString(36));
+  const d = {}; SF.forEach(k => d[k] = $('s_' + k).value.trim()); ['qty', 'dead', 'price'].forEach(k => d[k] = num(d[k]));
+  d.show = $('s_show').checked; d.updated = Date.now();
+  const photos = [...S.draftPhotos], oldPhotos = S.photos[id]?.list || [];
+  S.stock[id] = d; $('sForm').classList.remove('on');
+  await put('stock', id, d);
+  if (JSON.stringify(photos) !== JSON.stringify(oldPhotos)) await (photos.length ? put('photos', id, { list: photos }) : del('photos', id));
+  await syncLots([id]);
+};
+let armed = null;
+const twoStep = (btn, label, fn) => { if (armed === btn) { armed = null; btn.textContent = label; fn(); } else { armed = btn; btn.textContent = 'กดอีกครั้งเพื่อยืนยัน'; setTimeout(() => { if (armed === btn) { armed = null; btn.textContent = label; } }, 4000); } };
+$('sDel').onclick = () => twoStep($('sDel'), 'ลบล็อตนี้', async () => { const id = $('s_id').value; $('sForm').classList.remove('on'); delete S.stock[id]; await del('stock', id); await del('photos', id); await del('shop', id); });
+const rowOpen = (el, attr, fn) => { el.addEventListener('click', e => { const t = e.target.closest(`[${attr}]`); if (t) fn(t.getAttribute(attr)); }); el.addEventListener('keydown', e => { if (e.key === 'Enter') { const t = e.target.closest(`[${attr}]`); if (t) fn(t.getAttribute(attr)); } }); };
+rowOpen($('sTable'), 'data-lot', openStock);
+$('sSearch').oninput = renderStock; $('sHide').onchange = renderStock;
+
+// ---------- ออเดอร์ ----------
+const OF = ['no', 'date', 'name', 'phone', 'channel', 'status', 'addr', 'weight', 'extra', 'shipCharge', 'disc', 'track', 'note'];
+const nextNo = () => { const d = today().replace(/-/g, '').slice(2); const n = Object.values(S.orders).filter(o => (o.no || '').startsWith('BB' + d)).length + 1; return 'BB' + d + '-' + pad(n); };
+const lotOpts = (sel, oid) => '<option value="">เลือกล็อต…</option>' + Object.entries(S.stock).filter(([id]) => id === sel || avail(id, oid) > 0).sort((a, b) => (a[1].species + a[1].color).localeCompare(b[1].species + b[1].color, 'th')).map(([id, l]) => `<option value="${esc(id)}"${id === sel ? ' selected' : ''}>${esc(l.species + ' · ' + l.color + (l.birth ? ' · ' + age(l.birth) : ''))} (เหลือ ${avail(id, oid)})</option>`).join('');
+function drawItems() {
+  const oid = $('o_id').value;
+  $('oItems').innerHTML = S.items.map((it, i) => `<div class="it" data-i="${i}"><label>ล็อตปลา<select data-k="lot">${lotOpts(it.lot, oid)}</select></label><label>จำนวน<input data-k="qty" type="number" min="1" inputmode="numeric" value="${esc(it.qty)}"></label><label>ราคา/ตัว<input data-k="price" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.price)}"></label><button type="button" class="sm del" data-rm="${i}">ลบ</button><div class="warn" style="grid-column:1/-1" id="w${i}"></div></div>`).join('') || '<p class="mute">ยังไม่มีรายการ</p>';
+  orderSummary();
+}
+$('oItems').addEventListener('input', e => { const row = e.target.closest('[data-i]'); if (!row) return; const it = S.items[row.dataset.i], k = e.target.dataset.k; it[k] = e.target.value; if (k === 'lot') { const l = S.stock[it.lot]; if (l) { it.species = l.species; it.color = l.color; it.price = l.price; row.querySelector('[data-k=price]').value = l.price; } } orderSummary(); });
+$('oItems').addEventListener('click', e => { const r = e.target.dataset.rm; if (r != null) { S.items.splice(+r, 1); drawItems(); } });
+$('oAddItem').onclick = () => { S.items.push({ lot: '', qty: 1, price: '' }); drawItems(); };
+function readOrder() {
+  const o = {}; OF.forEach(k => o[k] = $('o_' + k).value.trim()); o.remote = $('o_remote').checked;
+  const b = cfg().boxes?.[$('o_box').value]; o.boxName = b ? b.name : ''; o.boxPrice = b ? num(b.price) : 0;
+  o.items = S.items.filter(i => i.lot).map(i => ({ lot: i.lot, species: i.species || S.stock[i.lot]?.species || '', color: i.color || S.stock[i.lot]?.color || '', qty: num(i.qty), price: num(i.price) }));
+  return o;
+}
+function orderSummary() {
+  const o = readOrder(), k = orderCalc(o), oid = $('o_id').value;
+  S.items.forEach((it, i) => { const w = $('w' + i); if (!w) return; const a = it.lot ? avail(it.lot, oid) - S.items.filter((x, j) => j !== i && x.lot === it.lot).reduce((s, x) => s + num(x.qty), 0) : 0; w.textContent = it.lot && num(it.qty) > a && o.status !== 'ยกเลิก' ? 'มีปลาในล็อตนี้แค่ ' + a + ' ตัว' : ''; });
+  $('oSum').innerHTML = `<span>ค่าปลา (${k.count} ตัว)</span><b>${esc(baht(k.fish))}</b>
+  <span>ค่า EMS${k.e.ok ? ' (ไม่เกิน ' + esc(k.e.bracket.toLocaleString('th-TH')) + ' ก.) รวมค่าน้ำมัน' : ''}</span><b>${k.e.ok ? esc(baht(k.e.total)) : esc(k.e.msg)}</b>
+  <span>${esc(o.boxName || 'กล่องโฟม')}</span><b>${esc(baht(k.box))}</b>
+  ${k.extra ? `<span>ค่าแพ็กอื่นๆ</span><b>${esc(baht(k.extra))}</b>` : ''}
+  <span>ค่าส่งที่เก็บลูกค้า</span><b>${esc(baht(k.shipCharge))}</b>
+  ${num(o.disc) ? `<span>ส่วนลด</span><b>−${esc(baht(num(o.disc)))}</b>` : ''}
+  <span class="t">ลูกค้าจ่ายทั้งหมด</span><b class="t">${esc(baht(k.total))}</b>
+  <span class="mute">เหลือเข้าร้านหลังหักค่าส่ง</span><b class="mute">${esc(baht(k.net))}</b>`;
+}
+function openOrder(id) {
+  const o = id ? S.orders[id] : { date: today(), status: 'รอชำระ', extra: 0, disc: 0, items: [] };
+  $('o_id').value = id || ''; OF.forEach(k => $('o_' + k).value = o[k] ?? ''); if (!id) $('o_no').value = nextNo();
+  $('o_remote').checked = !!o.remote;
+  const bx = cfg().boxes || [], bi = bx.findIndex(b => b.name === o.boxName); $('o_box').value = id ? (bi >= 0 ? String(bi) : '') : (bx.length ? '0' : '');
+  S.items = (o.items || []).map(i => ({ ...i })); if (!id) S.items.push({ lot: '', qty: 1, price: '' });
+  $('oTitle').textContent = id ? 'แก้ไขออเดอร์ ' + (o.no || '') : 'ออเดอร์ใหม่'; $('oDel').hidden = !id;
+  $('oForm').classList.add('on'); drawItems(); $('oForm').scrollIntoView({ block: 'start' });
+}
+$('oNew').onclick = () => openOrder();
+$('oCancel').onclick = () => $('oForm').classList.remove('on');
+$('oForm').addEventListener('input', e => { if (e.target.closest('#oItems')) return; if (e.target.id === 'o_box') { const b = cfg().boxes?.[e.target.value]; if (b && !$('o_weight').value) $('o_weight').value = b.g || ''; } orderSummary(); });
+$('oForm').onsubmit = async e => {
+  e.preventDefault();
+  const id = $('o_id').value || ('ord' + Date.now().toString(36)); const o = readOrder();
+  if (!o.items.length) { $('oSum').insertAdjacentHTML('afterbegin', '<span class="warn" style="grid-column:1/-1">เลือกปลาอย่างน้อยหนึ่งรายการ</span>'); return; }
+  o.weight = num(o.weight); o.extra = num(o.extra); o.disc = num(o.disc); o.shipCharge = o.shipCharge === '' ? '' : num(o.shipCharge); o.updated = Date.now();
+  const touched = [...(S.orders[id]?.items || []), ...o.items].map(i => i.lot);
+  S.orders[id] = o; $('oForm').classList.remove('on'); S.items = [];
+  await put('orders', id, o); await syncLots(touched);
+};
+$('oDel').onclick = () => twoStep($('oDel'), 'ลบออเดอร์', async () => { const id = $('o_id').value, lots = (S.orders[id]?.items || []).map(i => i.lot); delete S.orders[id]; $('oForm').classList.remove('on'); await del('orders', id); await syncLots(lots); });
+const openFromList = id => { location.hash = 'orders'; openOrder(id); };
+rowOpen($('oTable'), 'data-ord', openFromList); rowOpen($('pending'), 'data-ord', openFromList);
+$('oSearch').oninput = renderOrders; $('oFilter').onchange = renderOrders;
+$('oCsv').onclick = async () => {
+  const h = ['เลขออเดอร์', 'วันที่', 'ลูกค้า', 'เบอร์', 'ช่องทาง', 'รายการ', 'จำนวนตัว', 'ค่าปลา', 'ค่าส่งเก็บลูกค้า', 'ต้นทุนค่าส่ง', 'ส่วนลด', 'ยอดรวม', 'สถานะ', 'เลขพัสดุ'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = Object.values(S.orders).sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(o => { const k = orderCalc(o); return [o.no, o.date, o.name, o.phone, o.channel, (o.items || []).map(i => i.species + ' ' + i.color + ' x' + i.qty).join('; '), k.count, k.fish, k.shipCharge, k.shipCost, num(o.disc), k.total, o.status, o.track].map(q).join(','); });
+  try { await navigator.clipboard.writeText([h.map(q).join(','), ...rows].join('\n')); $('csvMsg').textContent = 'คัดลอกแล้ว วางใน Google Sheets หรือ Excel ได้เลย'; } catch { $('csvMsg').textContent = 'คัดลอกไม่สำเร็จ'; }
+};
+
+// ---------- ค่าส่ง / ตั้งค่า ----------
+for (const id of ['c_weight', 'c_remote']) $(id).addEventListener('input', calcShip);
+$('c_box').addEventListener('change', () => { const b = cfg().boxes?.[$('c_box').value]; if (b?.g) $('c_weight').value = b.g; calcShip(); });
+const editing = sel => document.activeElement?.closest?.(sel);
+function fillCfg() {
+  if (editing('[data-v=config]')) return;
+  const c = cfg(); $('g_rates').value = c.rates.map(r => r[0] + ' ' + r[1]).join('\n'); $('g_fuel').value = c.fuel; $('g_remote').value = c.remote;
+  $('g_boxes').value = (c.boxes || []).map(b => b.name + ' | ' + b.price + ' | ' + (b.g || '')).join('\n'); $('g_species').value = (c.species || []).join('\n');
+  $('gMsg').textContent = S.cfg ? '' : 'ยังใช้ค่าเริ่มต้น ราคากล่องโฟมเป็นตัวอย่าง';
+  const s = S.site || {}; for (const k of ['story', 'rules', 'facebook', 'line', 'instagram', 'tiktok']) $('w_' + k).value = s[k] || '';
+}
+$('gSave').onclick = async () => {
+  const rates = $('g_rates').value.split('\n').map(l => l.trim().split(/[\s,]+/).map(Number)).filter(r => r.length >= 2 && r[0] > 0 && r[1] >= 0).map(r => [r[0], r[1]]);
+  const boxes = $('g_boxes').value.split('\n').map(l => l.split('|').map(s => s.trim())).filter(r => r[0]).map(r => ({ name: r[0], price: num(r[1]), g: num(r[2]) }));
+  if (!rates.length) { $('gMsg').textContent = 'ตารางค่าส่งว่างหรือรูปแบบไม่ถูกต้อง'; return; }
+  S.cfg = { rates, fuel: num($('g_fuel').value), remote: num($('g_remote').value), boxes, species: $('g_species').value.split('\n').map(s => s.trim()).filter(Boolean), updated: Date.now() };
+  await put('config', 'main', S.cfg); $('gMsg').textContent = 'บันทึกแล้ว'; render();
+};
+$('wSave').onclick = async () => {
+  const s = {}; for (const k of ['story', 'rules', 'facebook', 'line', 'instagram', 'tiktok']) s[k] = $('w_' + k).value.trim();
+  const bad = ['facebook', 'line', 'instagram', 'tiktok'].filter(k => s[k] && !/^https:\/\//.test(s[k]));
+  if (bad.length) { $('wMsg').textContent = 'ลิงก์ต้องขึ้นต้นด้วย https://'; return; }
+  S.site = s; await put('site', 'main', s); $('wMsg').textContent = 'บันทึกแล้ว หน้าร้านอัปเดตทันที';
+};
+$('resync').onclick = async () => { $('gMsg').textContent = 'กำลังซิงก์…'; const shopIds = Object.keys(S.shop || {}); await syncLots([...Object.keys(S.stock), ...shopIds]); $('gMsg').textContent = 'ซิงก์หน้าร้านเรียบร้อย'; };
+
+// ---------- เส้นทาง ----------
+const VIEWS = ['overview', 'stock', 'orders', 'shipping', 'config'];
+const route = () => { const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview'; document.querySelectorAll('section[data-v]').forEach(s => s.classList.toggle('on', s.dataset.v === v)); document.querySelectorAll('nav.tabs a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v)); };
+addEventListener('hashchange', route); route();
+
+// ---------- ล็อกอิน + เชื่อมข้อมูล ----------
+store = await openStore();
+let subs = [];
+$('in').onclick = () => store.signIn().catch(e => { $('gateMsg').textContent = 'เข้าสู่ระบบไม่สำเร็จ: ' + (e.code || e.message); });
+$('out').onclick = () => store.signOut();
+store.onUser(u => {
+  subs.forEach(f => f()); subs = [];
+  const ok = store.isAdmin(u);
+  $('app').hidden = !ok; $('gate').hidden = ok; $('out').hidden = !u; $('who').textContent = u ? (u.email || '') : '';
+  $('in').hidden = !!u && ok;
+  $('gateMsg').textContent = !u ? (store.demo ? 'โหมดทดลอง: กดเข้าสู่ระบบได้เลย ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น' : 'สำหรับแอดมินเท่านั้น') : ok ? '' : 'บัญชี ' + u.email + ' ไม่มีสิทธิ์เข้าหลังร้าน';
+  if (!ok) return;
+  if (store.demo) { const b = $('banner'); b.style.display = 'block'; b.textContent = 'โหมดทดลอง: ยังไม่ได้เชื่อม Firebase ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น'; }
+  const err = e => showErr(e);
+  subs.push(store.subscribe('stock', m => { S.stock = m; render(); }, err));
+  subs.push(store.subscribe('orders', m => { S.orders = m; render(); }, err));
+  subs.push(store.subscribe('photos', m => { S.photos = m; }, err));
+  subs.push(store.subscribe('shop', m => { S.shop = m; }, err));
+  subs.push(store.subscribeDoc('config', 'main', d => { S.cfg = d ? { ...DEF, ...d } : null; fillCfg(); render(); }, err));
+  subs.push(store.subscribeDoc('site', 'main', d => { S.site = d; fillCfg(); }, err));
+});
+fillCfg(); render();
+</script>
+</body>
+</html>
