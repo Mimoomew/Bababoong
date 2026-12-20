@@ -25,7 +25,7 @@ GitHub Pages ฟรีใช้ได้กับ repo แบบ public เท�
 
 1. repo → **Settings → General → Danger Zone → Change visibility → Public**
 2. **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main` / `(root)` → Save
-3. รอ 1 ถึง 2 นาที เว็บจะอยู่ที่ `https://mimoomew.github.io/bababoong/` และหลังร้านอยู่ที่ `https://mimoomew.github.io/bababoong/admin.html`
+3. รอ 1 ถึง 2 นาที เว็บจะอยู่ที่ `https://mimoomew.github.io/Bababoong/` และหลังร้านอยู่ที่ `https://mimoomew.github.io/Bababoong/admin.html`
 
 ## ข้อมูลในฐานข้อมูล
 
