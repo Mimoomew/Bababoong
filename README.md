@@ -19,13 +19,14 @@
 
 เปลี่ยนรหัสผ่านภายหลังได้ที่ Authentication → Users → กดจุดสามจุดท้ายแถว → **Reset password** หรือลบผู้ใช้แล้ว Add user ใหม่ด้วยอีเมลเดิม
 
-## เปิดเว็บด้วย GitHub Pages
+## เปิดเว็บด้วย Render (ฟรี)
 
-GitHub Pages ฟรีใช้ได้กับ repo แบบ public เท่านั้น ในโค้ดไม่มีรหัสลับ ส่วนข้อมูลลูกค้าและออเดอร์อยู่ใน Firebase ซึ่งมีกฎล็อกไว้ให้แอดมินเท่านั้น
+1. สมัคร/ล็อกอินที่ https://dashboard.render.com ด้วยบัญชี GitHub
+2. กด **New → Static Site** แล้วเลือก repo `Bababoong` (ถ้าไม่เห็น กด Configure account ให้ Render เข้าถึง repo นี้)
+3. ตั้งค่า: Name `bababoong` · Branch `main` · Build Command เว้นว่าง · Publish Directory `.`
+4. กด **Create Static Site** รอ 1 ถึง 2 นาที เว็บจะอยู่ที่ `https://bababoong.onrender.com` (ถ้าชื่อซ้ำ Render จะเติมตัวอักษรต่อท้าย) และหลังร้านอยู่ที่ `/admin.html`
 
-1. repo → **Settings → General → Danger Zone → Change visibility → Public**
-2. **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main` / `(root)` → Save
-3. รอ 1 ถึง 2 นาที เว็บจะอยู่ที่ `https://mimoomew.github.io/Bababoong/` และหลังร้านอยู่ที่ `https://mimoomew.github.io/Bababoong/admin.html`
+ทุกครั้งที่โค้ดใน branch `main` เปลี่ยน Render จะอัปเดตเว็บให้เอง
 
 ## ข้อมูลในฐานข้อมูล
 
